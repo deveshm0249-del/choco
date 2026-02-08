@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:
+      radial-gradient(circle at top right, rgba(255,180,100,0.15), transparent 40%),
+      radial-gradient(circle at bottom left, rgba(120,60,30,0.25), transparent 40%),
+      #0e0b0a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:#f5f5f5;
+}
+
+/* Card */
+.card{
+    width:92%;
+    max-width:520px;
+    padding:45px 30px;
+    border-radius:26px;
+    background:linear-gradient(160deg,#1a1412,#0c0908);
+    box-shadow:
+      0 0 0 1px rgba(255,200,150,0.15),
+      0 20px 60px rgba(0,0,0,0.8);
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:28px;
+    background:linear-gradient(120deg,#ffb26b,#6b3f2b,#ffb26b);
+    opacity:.35;
+    filter:blur(12px);
+    z-index:-1;
+}
+
+h1{
+    font-size:30px;
+    letter-spacing:1px;
+    margin-bottom:18px;
+    color:#ffb26b;
+}
+
+#typewriter{
+    font-size:17px;
+    line-height:1.7;
+    min-height:160px;
+    margin-bottom:30px;
+    color:#eae1dc;
+}
+
+/* Buttons */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:15px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+.yes{
+    background:linear-gradient(135deg,#ffb26b,#ff7a3c);
+    color:#2b1508;
+    box-shadow:0 8px 25px rgba(255,150,80,0.4);
+}
+.yes:hover{
+    transform:translateY(-3px) scale(1.05);
+}
+
+.no{
+    background:#2a1c16;
+    color:#d6c2b8;
+    border:1px solid rgba(255,200,150,0.2);
+}
+
+/* Footer */
+.footer{
+    margin-top:20px;
+    font-size:13px;
+    opacity:.75;
+    color:#cdb7a9;
+}
+
+/* Chocolate rain */
+.choco{
+    position:absolute;
+    top:-50px;
+    pointer-events:none;
+    animation:chocoRain linear forwards;
+}
+
+@keyframes chocoRain{
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Chocolate Day Ishu 🍫</h1>
+
+    <div id="typewriter"></div>
+
+    <div class="buttons" id="btns">
+        <button class="yes" onclick="yesClicked()">Take Chocolate 🍫</button>
+        <button class="no" onclick="noClicked()">No 🙃</button>
+    </div>
+
+    <div class="footer">— sweeter nights with you, DM 🤎</div>
+</div>
+
+<script>
+const text =
+"Some things don’t need reasons… 🍫\n\n" +
+"Like craving chocolate at midnight,\n" +
+"or smiling when I think of you.\n\n" +
+"This Chocolate Day,\n" +
+"I just want to say…\n" +
+"life tastes better with you 🤎";
+
+const target = document.getElementById("typewriter");
+const btns = document.getElementById("btns");
+let i = 0;
+
+function typeText(){
+    if(i < text.length){
+        target.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+        i++;
+        setTimeout(typeText, 45);
+    }
+}
+typeText();
+
+function yesClicked(){
+    btns.style.display = "none";
+    target.innerHTML =
+    "Perfect choice 😌🍫🤎<br><br>" +
+    "For you Ishu — chocolates, warmth,<br>" +
+    "and a heart that’s always yours.";
+
+    for(let i=0;i<45;i++) createChoco();
+}
+
+function noClicked(){
+    target.innerHTML =
+    "No chocolate? 😮🍫<br><br>" +
+    "That’s okay… I’ll still save the sweetest one for you 🤎😏";
+}
+
+/* Create chocolate from top */
+function createChoco(){
+    const c = document.createElement("div");
+    c.className = "choco";
+    c.innerHTML = "🍫";
+
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = (18 + Math.random() * 22) + "px";
+    c.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
